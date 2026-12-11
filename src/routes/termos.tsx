@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DadosEmpresa } from "@/components/dados-empresa";
+import { Calcadao, Catedral } from "@/components/rio-desenhos";
 import heroImg from "@/assets/rio-hero.webp";
 
 export const Route = createFileRoute("/termos")({
@@ -31,16 +32,16 @@ const documents = [
 function TermsPage() {
   return (
     <main id="inicio" className="overflow-x-clip">
-      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+      <section className="relative isolate overflow-hidden bg-noite text-ink-foreground">
         <img src={heroImg} alt="Paisagem do Rio de Janeiro com o Cristo Redentor e a Baía de Guanabara" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 -z-10 bg-ink/65" />
+        <div className="absolute inset-0 -z-10 bg-noite/65" />
         <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-7">
-          <Link to="/" className="font-display text-2xl font-bold tracking-normal">A Carioca<span className="font-serif-i ml-2 hidden tracking-normal text-sun sm:inline">rio, perto.</span></Link>
+          <Link to="/" className="font-display text-2xl font-bold tracking-normal">A Carioca<span className="font-serif-i ml-2 hidden tracking-normal text-sol sm:inline">rio, perto.</span></Link>
           <Button asChild variant="ghost" className="rounded-full text-ink-foreground hover:bg-ink-foreground/15 hover:text-ink-foreground"><Link to="/"><ArrowLeft />Voltar ao site</Link></Button>
         </header>
         <div className="mx-auto max-w-7xl px-5 pb-20 pt-16 md:pb-24 md:pt-24">
-          <p className="mb-8 text-xs font-bold uppercase tracking-normal text-sun">A Carioca / Documentos</p>
-          <h1 className="font-display text-6xl font-extrabold leading-none tracking-normal sm:text-7xl md:text-8xl">Termos e<br /><em className="font-serif-i tracking-normal text-sun">políticas.</em></h1>
+          <p className="mb-8 text-xs font-bold uppercase tracking-normal text-sol">A Carioca / Documentos</p>
+          <h1 className="font-display text-6xl font-extrabold leading-none tracking-normal sm:text-7xl md:text-8xl">Termos e<br /><em className="font-serif-i tracking-normal text-sol">políticas.</em></h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-foreground/85">Informações sobre o uso da A Carioca, privacidade e participação dos lojistas.</p>
         </div>
       </section>
@@ -48,21 +49,22 @@ function TermsPage() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-20 md:py-24">
         <aside>
           <nav aria-label="Nesta página" className="md:sticky md:top-8">
-            <p className="mb-5 text-xs font-bold uppercase text-coral">Nesta página</p>
+            <p className="mb-5 text-xs font-bold uppercase text-azul">Nesta página</p>
             <ol className="border-t border-border">
-              {documents.map((doc, i) => <li key={doc.id} className="border-b border-border"><a href={`#${doc.id}`} className="flex items-start gap-3 py-4 text-sm transition-colors hover:text-coral"><span className="font-display text-muted-foreground">0{i + 1}</span><span>{doc.title}</span></a></li>)}
+              {documents.map((doc, i) => <li key={doc.id} className="border-b border-border"><a href={`#${doc.id}`} className="flex items-start gap-3 py-4 text-sm transition-colors hover:text-azul"><span className="font-display text-muted-foreground">0{i + 1}</span><span>{doc.title}</span></a></li>)}
             </ol>
+            <Catedral className="mt-14 hidden w-28 text-azul opacity-[0.16] md:block" />
           </nav>
         </aside>
         <div className="min-w-0">
           <div className="border-b border-border pb-10">
-            <p className="mb-3 text-xs font-bold uppercase text-coral">Documentos em preparação</p>
+            <p className="mb-3 text-xs font-bold uppercase text-azul">Documentos em preparação</p>
             <h2 className="font-display text-3xl font-bold tracking-normal md:text-4xl">Transparência, desde o início.</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">Os textos jurídicos da página original ainda não foram finalizados. As seções abaixo aguardam a aprovação da A Carioca e não constituem termos definitivos. As informações sobre os serviços presentes neste site estão descritas separadamente.</p>
           </div>
           {documents.map((doc, i) => (
             <section key={doc.id} id={doc.id} className="scroll-mt-8 border-b border-border py-12">
-              <div className="mb-6 flex items-baseline gap-4"><span className="font-serif-i text-3xl tracking-normal text-coral">0{i + 1}</span><h2 className="font-display text-3xl font-bold tracking-normal md:text-4xl">{doc.title}</h2></div>
+              <div className="mb-6 flex items-baseline gap-4"><span className="font-serif-i text-3xl tracking-normal text-azul">0{i + 1}</span><h2 className="font-display text-3xl font-bold tracking-normal md:text-4xl">{doc.title}</h2></div>
               <p className="text-sm leading-relaxed text-muted-foreground">{doc.topics}</p>
               <p className="mt-5 leading-relaxed">Texto definitivo em revisão pela A Carioca.</p>
               {doc.id === "privacidade" && <div className="mt-8 space-y-5 leading-relaxed text-muted-foreground">
@@ -77,13 +79,14 @@ function TermsPage() {
           ))}
         </div>
       </div>
-      <footer className="bg-coral text-ink-foreground">
+      <footer className="bg-rodape relative overflow-hidden pb-6 text-foreground">
+        <Calcadao className="absolute inset-x-0 bottom-0 opacity-[0.10]" />
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-12">
           <div><p className="font-display text-3xl font-bold tracking-normal">A Carioca</p><p className="mt-2 text-sm">© 2026 — O Rio mais perto de você.</p></div>
-          <Button asChild variant="ghost" className="rounded-full text-ink-foreground hover:bg-ink-foreground/15 hover:text-ink-foreground"><Link to="/">Voltar ao Rio<ArrowUpRight /></Link></Button>
+          <Button asChild variant="ghost" className="rounded-full text-azul hover:bg-azul/10 hover:text-azul"><Link to="/">Voltar ao Rio<ArrowUpRight /></Link></Button>
         </div>
         <div className="mx-auto max-w-7xl px-5 pb-12">
-          <DadosEmpresa className="border-t border-ink-foreground/30 pt-8" />
+          <DadosEmpresa className="border-t border-azul/15 pt-8" />
         </div>
       </footer>
     </main>

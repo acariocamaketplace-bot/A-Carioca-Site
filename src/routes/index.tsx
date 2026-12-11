@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import heroImg from "@/assets/rio-hero.webp";
 import { Button } from "@/components/ui/button";
 import { DadosEmpresa } from "@/components/dados-empresa";
+import { ArcosDaLapa, Calcadao, Catedral, Coqueiro, Corcovado, PaoDeAcucar, Sol } from "@/components/rio-desenhos";
 import { empresa, linkExterno, linkWhatsApp } from "@/lib/empresa";
 import mRed from "@/assets/mockup.vermelho.png";
 import mOrange from "@/assets/mockup.laranja.png";
@@ -76,14 +77,14 @@ function Nav() {
       <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-5 py-3 transition-all duration-500 ${solid ? "mx-4 bg-ink/80 backdrop-blur-xl md:mx-auto" : ""}`}>
         <a href="#top" className="flex items-baseline gap-2 text-ink-foreground">
           <span className="font-display text-2xl font-bold">A Carioca</span>
-          <span className="font-serif-i hidden text-sun sm:inline">rio, perto.</span>
+          <span className="font-serif-i hidden text-sol sm:inline">rio, perto.</span>
         </a>
         <nav className="hidden items-center gap-8 text-sm font-medium text-ink-foreground/80 md:flex">
           {[["Sobre", "#sobre"], ["Benefícios", "#beneficios"], ["Planos", "#planos"], ["Dúvidas", "#faq"]].map(([l, h]) => (
-            <a key={h} href={h} className="transition-colors hover:text-sun">{l}</a>
+            <a key={h} href={h} className="transition-colors hover:text-sol">{l}</a>
           ))}
         </nav>
-        <a href="#download" className="rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-ink transition-transform hover:scale-105">Baixar app ↗</a>
+        <a href="#download" className="rounded-full bg-sol px-5 py-2.5 text-sm font-bold text-ink transition-transform hover:scale-105">Baixar app ↗</a>
       </div>
     </header>
   );
@@ -91,26 +92,26 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="rio-opening grain relative isolate overflow-hidden bg-ink text-ink-foreground">
+    <section id="top" className="rio-opening grain relative isolate overflow-hidden bg-noite text-ink-foreground">
       <div className="absolute inset-0">
         <img src={heroImg} alt="Cristo Redentor e Pão de Açúcar ao amanhecer sobre a Baía de Guanabara" width={1920} height={1085} className="rio-photo" fetchPriority="high" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/35 via-ink/10 to-ink/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-noite/35 via-noite/10 to-noite/60" />
       </div>
       <div className="rio-headline relative z-10 mx-auto w-full max-w-7xl px-5">
-        <p className="eyebrow mb-6 text-sun">Descubra o seu Rio — 22°54′S 43°10′W</p>
+        <p className="eyebrow mb-6 text-sol">Descubra o seu Rio — 22°54′S 43°10′W</p>
         <h1 className="rio-title font-display font-extrabold">
-          <span className="block"><span className="rio-highlight bg-sun text-ink">O Rio de Janeiro</span></span>
-          <span className="block">na palma da <em className="font-serif-i text-sun">sua mão.</em></span>
+          <span className="block"><span className="rio-highlight bg-sol text-black">O Rio de Janeiro</span></span>
+          <span className="block">na palma da <em className="font-serif-i text-sol">sua mão.</em></span>
         </h1>
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noite via-transparent to-transparent" />
       <div className="rio-cover-footer relative z-30 mx-auto w-full max-w-7xl px-5 pb-8 md:pb-12">
         <div className="grid items-end gap-8 md:grid-cols-[1fr_auto]">
           <p className="max-w-md text-lg text-ink-foreground/80">
             Lojas, produtos, serviços e oportunidades perto de você. Descubra o comércio local e encontre tudo o que procura.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild className="group h-auto rounded-full bg-sun px-7 py-4 font-bold text-ink"><a href="#download">Conheça o aplicativo <span className="inline-block transition-transform group-hover:rotate-45">↗</span></a></Button>
+            <Button asChild className="group h-auto rounded-full bg-sol px-7 py-4 font-bold text-ink"><a href="#download">Conheça o aplicativo <span className="inline-block transition-transform group-hover:rotate-45">↗</span></a></Button>
             <Button asChild variant="outline" className="h-auto rounded-full border-ink-foreground/30 bg-transparent px-7 py-4 font-semibold text-ink-foreground backdrop-blur hover:bg-ink-foreground hover:text-ink"><a href="#planos">Nossos planos</a></Button>
           </div>
         </div>
@@ -122,7 +123,7 @@ function Hero() {
 function Manifesto() {
   return (
     <section id="sobre" className="mx-auto max-w-7xl px-5 py-28 md:py-44">
-      <p className="eyebrow reveal mb-10 text-coral">(01) — Manifesto</p>
+      <p className="eyebrow reveal mb-10 text-azul">(01) — Manifesto</p>
       <p className="reveal font-display text-4xl font-semibold leading-[1.05] md:text-7xl">
         Conectando pessoas e negócios por todo o Rio. Da padaria do bairro à loja <em className="font-serif-i text-orange">que você ainda</em> não conhece.
       </p>
@@ -131,10 +132,10 @@ function Manifesto() {
 }
 
 const features = [
-  { tag: "Para quem compra", title: <>Descubra o que sua cidade tem de <em className="font-serif-i">melhor.</em></>, text: "Encontre lojas, explore categorias e conheça produtos em uma experiência simples, visual e feita para aproximar você do comércio local.", img: mRed, alt: "Tela do aplicativo A Carioca com lojas e categorias para explorar", color: "bg-coral", note: "Explore novas possibilidades" },
-  { tag: "Para quem vende", title: <>Sua loja merece ser <em className="font-serif-i">vista.</em></>, text: "Apresente sua marca em uma vitrine digital, organize seus produtos e destaque o que faz seu negócio ser único.", img: mOrange, alt: "Tela do aplicativo A Carioca com a vitrine de uma loja", color: "bg-orange", note: "Dê visibilidade ao seu negócio" },
-  { tag: "Conexão local", title: <>Mais oportunidades para o comércio da <em className="font-serif-i">região.</em></>, text: "Quem compra encontra novas opções. Quem vende ganha mais uma oportunidade de ser descoberto.", img: mSea, alt: "Tela do aplicativo A Carioca com lojas próximas ao usuário", color: "bg-sea", note: "Uma conexão que movimenta a cidade" },
-  { tag: "Para o seu negócio", title: <>Tenha mais clareza sobre sua <em className="font-serif-i">presença.</em></>, text: "Uma área pensada para o lojista administrar sua vitrine e acompanhar informações importantes da loja.", img: mViolet, alt: "Tela do aplicativo A Carioca com a área de gestão do lojista", color: "bg-violet", note: "Sua loja mais organizada" },
+  { tag: "Para quem compra", title: <>Descubra o que sua cidade tem de <em className="font-serif-i">melhor.</em></>, text: "Encontre lojas, explore categorias e conheça produtos em uma experiência simples, visual e feita para aproximar você do comércio local.", img: mRed, alt: "Tela inicial do aplicativo A Carioca com categorias de moda, banner e produtos", color: "bg-azul", note: "Explore novas possibilidades" },
+  { tag: "Para quem vende", title: <>Sua loja merece ser <em className="font-serif-i">vista.</em></>, text: "Apresente sua marca em uma vitrine digital, organize seus produtos e destaque o que faz seu negócio ser único.", img: mOrange, alt: "Vitrine de uma loja no aplicativo A Carioca, com selo verificado e horário de funcionamento", color: "bg-orange", note: "Dê visibilidade ao seu negócio" },
+  { tag: "Conexão local", title: <>Mais oportunidades para o comércio da <em className="font-serif-i">região.</em></>, text: "Quem compra encontra novas opções. Quem vende ganha mais uma oportunidade de ser descoberto.", img: mSea, alt: "Anúncio de um produto no aplicativo A Carioca, com preço, Pix e parcelamento", color: "bg-sea", note: "Uma conexão que movimenta a cidade" },
+  { tag: "Para o seu negócio", title: <>Tenha mais clareza sobre sua <em className="font-serif-i">presença.</em></>, text: "Uma área pensada para o lojista administrar sua vitrine e acompanhar informações importantes da loja.", img: mViolet, alt: "Área de vendas do lojista no aplicativo A Carioca, com ações rápidas e desempenho da loja", color: "bg-violet", note: "Sua loja mais organizada" },
 ];
 
 function Features() {
@@ -166,11 +167,11 @@ function Marquee() {
   const cats = ["Informática", "Livros", "Moda", "Gamer", "Pets", "Beleza", "Casa", "Automotivos", "Ofertas"];
   const row = [...cats, ...cats];
   return (
-    <section className="my-28 -rotate-2 bg-sun py-6 text-ink md:my-40">
+    <section className="my-28 -rotate-2 bg-sol py-6 text-ink md:my-40">
       <div className="flex w-max marquee">
         {row.map((c, i) => (
           <span key={i} className="flex items-center font-display text-5xl font-bold md:text-7xl">
-            <span className="px-8">{c}</span><span className="font-serif-i text-coral">✺</span>
+            <span className="px-8">{c}</span><span className="font-serif-i text-azul">✺</span>
           </span>
         ))}
       </div>
@@ -187,16 +188,16 @@ function Benefits() {
   return (
     <section id="beneficios" className="mx-auto max-w-7xl px-5 pb-28">
       <div className="mb-16 grid gap-8 md:grid-cols-2 md:items-end">
-        <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-8xl">Por que anunciar na <em className="font-serif-i text-coral">A Carioca?</em></h2>
+        <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-8xl">Por que anunciar na <em className="font-serif-i text-azul">A Carioca?</em></h2>
         <p className="reveal max-w-sm text-lg text-muted-foreground md:justify-self-end">Tudo o que seu negócio precisa para ganhar presença e visibilidade — com identidade local.</p>
       </div>
       <div className="grid gap-5 md:grid-cols-3">
         {items.map((it, i) => (
-          <div key={i} className="reveal group relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-ink text-ink-foreground" style={{ transitionDelay: `${i * 0.1}s` }}>
+          <div key={i} className="reveal group relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-noite text-ink-foreground" style={{ transitionDelay: `${i * 0.1}s` }}>
             <img src={it.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-[1.4s] group-hover:scale-110" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/30 to-transparent" />
             <div className="relative flex h-full flex-col justify-between p-7">
-              <span className="font-display text-7xl font-extrabold text-sun">{it.big}</span>
+              <span className="font-display text-7xl font-extrabold text-sol">{it.big}</span>
               <div>
                 <h3 className="font-display text-3xl font-bold">{it.t}</h3>
                 <p className="mt-3 text-ink-foreground/75">{it.d}</p>
@@ -217,14 +218,17 @@ const plans = [
 
 function Plans() {
   return (
-    <section id="planos" className="grain rounded-t-[3rem] bg-ink py-28 text-ink-foreground md:py-40">
-      <div className="mx-auto max-w-7xl px-5">
-        <p className="eyebrow reveal mb-8 text-sun">(02) — Planos para lojistas</p>
-        <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-8xl">Escolha o espaço que seu negócio <em className="font-serif-i text-sun">merece.</em></h2>
+    <section id="planos" className="grain relative overflow-hidden rounded-t-[3rem] bg-noite py-28 text-ink-foreground md:py-40">
+      <Calcadao largo className="absolute inset-x-0 top-0 opacity-[0.06] invert [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <Sol className="absolute right-[6%] top-14 hidden w-28 text-sol opacity-70 md:block" />
+      <PaoDeAcucar className="absolute -right-6 bottom-0 w-[560px] max-w-[70vw] text-ink-foreground opacity-[0.10]" />
+      <div className="relative mx-auto max-w-7xl px-5">
+        <p className="eyebrow reveal mb-8 text-sol">(02) — Planos para lojistas</p>
+        <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-8xl">Escolha o espaço que seu negócio <em className="font-serif-i text-sol">merece.</em></h2>
         <div className="mt-20 grid gap-5 md:grid-cols-3">
           {plans.map((p, i) => (
-            <div key={p.n} className={`reveal relative flex flex-col rounded-[2rem] p-8 transition-transform duration-500 hover:-translate-y-2 ${p.hot ? "bg-sun text-ink" : "border border-ink-foreground/15 bg-ink-foreground/[0.03]"}`} style={{ transitionDelay: `${i * 0.1}s` }}>
-              {p.hot && <span className="spin-slow absolute -right-4 -top-4 grid h-20 w-20 place-items-center rounded-full bg-coral text-center text-[10px] font-bold uppercase leading-tight text-ink-foreground">Mais<br />escolhido</span>}
+            <div key={p.n} className={`reveal relative flex flex-col rounded-[2rem] p-8 transition-transform duration-500 hover:-translate-y-2 ${p.hot ? "bg-sol text-ink shadow-xl shadow-sol/20" : "border border-ink-foreground/15 bg-ink-foreground/[0.04]"}`} style={{ transitionDelay: `${i * 0.1}s` }}>
+              {p.hot && <span className="spin-slow absolute -right-4 -top-4 grid h-20 w-20 place-items-center rounded-full bg-azul text-center text-[10px] font-bold uppercase leading-tight text-ink-foreground">Mais<br />escolhido</span>}
               <div className="flex justify-between text-sm opacity-70"><span>{p.n}</span><span>{p.tag}</span></div>
               <h3 className="mt-10 font-display text-5xl font-extrabold uppercase">{p.name}</h3>
               <p className="mt-3 opacity-75">{p.desc}</p>
@@ -233,7 +237,7 @@ function Plans() {
                 {p.price > 0 && <span className="text-base font-medium opacity-60">/mês</span>}
               </p>
               <ul className="mt-8 flex-1 space-y-3 border-t border-current/15 pt-8">
-                {p.items.map((it) => <li key={it} className="flex gap-3"><span className={p.hot ? "text-coral" : "text-sun"}>✓</span>{it}</li>)}
+                {p.items.map((it) => <li key={it} className="flex gap-3"><span className={p.hot ? "text-azul" : "text-sol"}>✓</span>{it}</li>)}
               </ul>
               <a href={linkWhatsApp(`Olá! Tenho interesse no plano ${p.name} da A Carioca.`)} {...linkExterno} className={`mt-10 rounded-full px-6 py-4 text-center font-bold transition-transform hover:scale-[1.02] ${p.hot ? "bg-ink text-ink-foreground" : "bg-ink-foreground text-ink"}`}>{p.cta} →</a>
             </div>
@@ -249,7 +253,7 @@ function Range({ label, value, set, min, max, step, fmt }: { label: string; valu
     <label className="block">
       <div className="mb-4 flex items-baseline justify-between gap-4">
         <span className="text-ink-foreground/70">{label}</span>
-        <span className="font-display text-3xl font-bold text-sun">{fmt(value)}</span>
+        <span className="font-display text-3xl font-bold text-sol">{fmt(value)}</span>
       </div>
       <input type="range" className="slider" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
     </label>
@@ -268,10 +272,12 @@ function Calculator() {
     return { current, cost, save };
   }, [sales, fee, ads, plan]);
   return (
-    <section className="bg-ink pb-28 text-ink-foreground md:pb-40">
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-2">
-        <div className="reveal rounded-[2rem] border border-ink-foreground/15 p-8 md:p-12">
-          <h2 className="font-display text-4xl font-bold md:text-5xl">Vamos fazer <em className="font-serif-i text-sun">as contas?</em></h2>
+    <section className="grain relative overflow-hidden rounded-b-[3rem] bg-noite pb-56 text-ink-foreground md:pb-64">
+      <Catedral className="absolute bottom-0 right-[6%] hidden w-40 text-ink-foreground opacity-[0.10] md:block" />
+      <ArcosDaLapa arcos={24} className="absolute inset-x-0 bottom-0 w-full text-ink-foreground opacity-[0.18]" />
+      <div className="relative mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-2">
+        <div className="reveal rounded-[2rem] border border-ink-foreground/15 bg-ink-foreground/[0.04] p-8 md:p-12">
+          <h2 className="font-display text-4xl font-bold md:text-5xl">Vamos fazer <em className="font-serif-i text-sol">as contas?</em></h2>
           <div className="mt-12 space-y-10">
             <Range label="Quanto sua loja vende por mês?" value={sales} set={setSales} min={0} max={100000} step={500} fmt={brl} />
             <Range label="Quanto você paga de comissão?" value={fee} set={setFee} min={0} max={25} step={1} fmt={(n) => `${n}%`} />
@@ -279,14 +285,14 @@ function Calculator() {
           </div>
           <div className="mt-12">
             <p className="mb-4 text-ink-foreground/70">E na A Carioca? Escolha seu plano</p>
-            <div className="flex gap-2 rounded-full bg-ink-foreground/5 p-1.5">
+            <div className="flex gap-2 rounded-full bg-ink-foreground/10 p-1.5">
               {plans.map((p, i) => (
-                <button key={p.n} onClick={() => setPlan(i)} className={`flex-1 rounded-full py-3 text-sm font-bold transition-colors ${plan === i ? "bg-sun text-ink" : "text-ink-foreground/70 hover:text-ink-foreground"}`}>{p.name}</button>
+                <button key={p.n} onClick={() => setPlan(i)} className={`flex-1 rounded-full py-3 text-sm font-bold transition-colors ${plan === i ? "bg-sol text-ink" : "text-ink-foreground/70 hover:text-ink-foreground"}`}>{p.name}</button>
               ))}
             </div>
           </div>
         </div>
-        <div className="reveal flex flex-col justify-between rounded-[2rem] bg-sun p-8 text-ink md:p-12">
+        <div className="reveal flex flex-col justify-between rounded-[2rem] bg-sol p-8 text-ink md:p-12">
           <div>
             <p className="eyebrow">Olha quanto pode sobrar</p>
             <p className="mt-8 opacity-70">Sua economia por mês</p>
@@ -316,18 +322,19 @@ const faqs = [
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto grid max-w-7xl gap-12 px-5 py-28 md:grid-cols-[1fr_1.4fr] md:py-40">
-      <div>
-        <p className="eyebrow reveal mb-8 text-coral">(03) — Tire suas dúvidas</p>
-        <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-7xl">Perguntas <em className="font-serif-i text-coral">frequentes</em></h2>
-        <a href={linkWhatsApp("Olá! Preciso de ajuda com a A Carioca.")} {...linkExterno} className="reveal mt-10 inline-flex rounded-full bg-ink px-6 py-4 font-bold text-ink-foreground">Falar com o suporte →</a>
+    <section id="faq" className="relative mx-auto grid max-w-7xl gap-12 px-5 py-28 md:grid-cols-[1fr_1.4fr] md:py-40">
+      <Coqueiro className="absolute bottom-16 left-6 hidden w-28 text-azul opacity-[0.14] md:block" />
+      <div className="relative">
+        <p className="eyebrow reveal mb-8 text-azul">(03) — Tire suas dúvidas</p>
+        <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-7xl">Perguntas <em className="font-serif-i text-azul">frequentes</em></h2>
+        <a href={linkWhatsApp("Olá! Preciso de ajuda com a A Carioca.")} {...linkExterno} className="reveal mt-10 inline-flex rounded-full bg-azul px-6 py-4 font-bold text-ink-foreground">Falar com o suporte →</a>
       </div>
       <div className="border-t border-border">
         {faqs.map(([q, a], i) => (
           <div key={i} className="border-b border-border">
             <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-6 py-7 text-left">
               <span className="font-display text-xl font-semibold md:text-2xl">{q}</span>
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border text-xl transition-transform duration-500 ${open === i ? "rotate-45 bg-sun" : ""}`}>+</span>
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border text-xl transition-transform duration-500 ${open === i ? "rotate-45 bg-sol" : ""}`}>+</span>
             </button>
             <div className={`grid transition-all duration-500 ${open === i ? "grid-rows-[1fr] pb-7" : "grid-rows-[0fr]"}`}>
               <p className="overflow-hidden text-lg text-muted-foreground">{a}</p>
@@ -341,27 +348,30 @@ function Faq() {
 
 function Footer() {
   return (
-    <footer id="contato" className="grain relative overflow-hidden bg-coral text-ink-foreground">
-      <div id="download" className="mx-auto max-w-7xl px-5 pt-28">
-        <p className="eyebrow">Bora?</p>
+    <footer id="contato" className="bg-rodape relative overflow-hidden text-foreground">
+      <Sol className="absolute right-[24%] top-[17rem] hidden w-14 text-sol opacity-80 lg:block" />
+      <Corcovado className="absolute right-[4%] top-[15rem] hidden w-64 text-azul opacity-[0.16] lg:block" />
+      <Calcadao className="absolute inset-x-0 bottom-0 opacity-[0.10]" />
+      <div id="download" className="relative mx-auto max-w-7xl px-5 pt-28">
+        <p className="eyebrow text-azul">Bora?</p>
         <a href="#top" className="group mt-6 block font-display text-5xl font-bold leading-[0.9] md:text-8xl">
-          Coloque sua loja <em className="font-serif-i">no mapa</em> <span className="inline-block transition-transform duration-500 group-hover:translate-x-4 group-hover:-translate-y-4">↗</span>
+          Coloque sua loja <em className="font-serif-i text-azul">no mapa</em> <span className="inline-block transition-transform duration-500 group-hover:translate-x-4 group-hover:-translate-y-4">↗</span>
         </a>
         <div className="mt-12 flex flex-wrap gap-3">
           {empresa.googlePlay ? (
-            <a href={empresa.googlePlay} {...linkExterno} className="rounded-full bg-ink px-6 py-4 font-bold text-ink-foreground transition-transform hover:scale-[1.02]">Baixar na Google Play ↗</a>
+            <a href={empresa.googlePlay} {...linkExterno} className="rounded-full bg-sol px-6 py-4 font-bold text-ink transition-transform hover:scale-[1.02]">Baixar na Google Play ↗</a>
           ) : (
-            <span className="rounded-full border border-ink-foreground/40 px-6 py-4 font-bold">Em breve na Google Play</span>
+            <span className="rounded-full border-2 border-sol bg-card px-6 py-4 font-bold">Em breve na Google Play</span>
           )}
-          <a href={linkWhatsApp("Olá! Quero saber mais sobre a A Carioca.")} {...linkExterno} className="rounded-full bg-ink-foreground px-6 py-4 font-bold text-ink transition-transform hover:scale-[1.02]">Fale conosco no WhatsApp ↗</a>
+          <a href={linkWhatsApp("Olá! Quero saber mais sobre a A Carioca.")} {...linkExterno} className="rounded-full bg-azul px-6 py-4 font-bold text-ink-foreground transition-transform hover:scale-[1.02]">Fale conosco no WhatsApp ↗</a>
         </div>
-        <div className="mt-20 flex flex-wrap justify-between gap-6 border-t border-ink-foreground/30 py-8 text-sm">
+        <div className="mt-24 flex flex-wrap justify-between gap-6 border-t border-azul/15 py-8 text-sm">
           <span>© 2026 A Carioca — O Rio mais perto de você.</span>
           <span className="flex gap-6"><a href="#sobre">Sobre</a><a href="#planos">Planos</a></span>
         </div>
         <DadosEmpresa className="pb-8" />
       </div>
-      <p aria-hidden className="pointer-events-none select-none whitespace-nowrap text-center font-display text-[24vw] font-extrabold leading-[0.75] opacity-20">A Carioca</p>
+      <p aria-hidden className="pointer-events-none select-none whitespace-nowrap text-center font-display text-[24vw] font-extrabold leading-[0.75] text-azul opacity-10">A Carioca</p>
     </footer>
   );
 }

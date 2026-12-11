@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DadosEmpresa } from "@/components/dados-empresa";
+import { Calcadao, Catedral } from "@/components/rio-desenhos";
 import heroImg from "@/assets/rio-hero.webp";
 import { empresa, linkExterno } from "@/lib/empresa";
 
@@ -128,16 +129,16 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
 function PrivacyPage() {
   return (
     <main id="inicio" className="overflow-x-clip">
-      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+      <section className="relative isolate overflow-hidden bg-noite text-ink-foreground">
         <img src={heroImg} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 -z-10 bg-ink/65" />
+        <div className="absolute inset-0 -z-10 bg-noite/65" />
         <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-7">
-          <Link to="/" className="font-display text-2xl font-bold tracking-normal">A Carioca<span className="font-serif-i ml-2 hidden tracking-normal text-sun sm:inline">rio, perto.</span></Link>
+          <Link to="/" className="font-display text-2xl font-bold tracking-normal">A Carioca<span className="font-serif-i ml-2 hidden tracking-normal text-sol sm:inline">rio, perto.</span></Link>
           <Button asChild variant="ghost" className="rounded-full text-ink-foreground hover:bg-ink-foreground/15 hover:text-ink-foreground"><Link to="/"><ArrowLeft />Voltar ao site</Link></Button>
         </header>
         <div className="mx-auto max-w-7xl px-5 pb-20 pt-16 md:pb-24 md:pt-24">
-          <p className="mb-8 text-xs font-bold uppercase tracking-normal text-sun">A Carioca / Privacidade</p>
-          <h1 className="font-display text-6xl font-extrabold leading-none tracking-normal sm:text-7xl md:text-8xl">Política de<br /><em className="font-serif-i tracking-normal text-sun">privacidade.</em></h1>
+          <p className="mb-8 text-xs font-bold uppercase tracking-normal text-sol">A Carioca / Privacidade</p>
+          <h1 className="font-display text-6xl font-extrabold leading-none tracking-normal sm:text-7xl md:text-8xl">Política de<br /><em className="font-serif-i tracking-normal text-sol">privacidade.</em></h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-foreground/85">Como tratamos dados pessoais no site e no aplicativo A Carioca. Última atualização: {ATUALIZACAO}.</p>
         </div>
       </section>
@@ -145,28 +146,30 @@ function PrivacyPage() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-20 md:py-24">
         <aside>
           <nav aria-label="Nesta página" className="md:sticky md:top-8">
-            <p className="mb-5 text-xs font-bold uppercase text-coral">Nesta página</p>
+            <p className="mb-5 text-xs font-bold uppercase text-azul">Nesta página</p>
             <ol className="border-t border-border">
-              {sections.map((s, i) => <li key={s.id} className="border-b border-border"><a href={`#${s.id}`} className="flex items-start gap-3 py-4 text-sm transition-colors hover:text-coral"><span className="font-display text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span>{s.title}</span></a></li>)}
+              {sections.map((s, i) => <li key={s.id} className="border-b border-border"><a href={`#${s.id}`} className="flex items-start gap-3 py-4 text-sm transition-colors hover:text-azul"><span className="font-display text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span>{s.title}</span></a></li>)}
             </ol>
+            <Catedral className="mt-14 hidden w-28 text-azul opacity-[0.16] md:block" />
           </nav>
         </aside>
         <div className="min-w-0">
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} className="scroll-mt-8 border-b border-border py-12 first:pt-0">
-              <div className="mb-6 flex items-baseline gap-4"><span className="font-serif-i text-3xl tracking-normal text-coral">{String(i + 1).padStart(2, "0")}</span><h2 className="font-display text-3xl font-bold tracking-normal md:text-4xl">{s.title}</h2></div>
+              <div className="mb-6 flex items-baseline gap-4"><span className="font-serif-i text-3xl tracking-normal text-azul">{String(i + 1).padStart(2, "0")}</span><h2 className="font-display text-3xl font-bold tracking-normal md:text-4xl">{s.title}</h2></div>
               <div className="space-y-5 leading-relaxed text-muted-foreground">{s.body}</div>
             </section>
           ))}
         </div>
       </div>
-      <footer className="bg-coral text-ink-foreground">
+      <footer className="bg-rodape relative overflow-hidden pb-6 text-foreground">
+        <Calcadao className="absolute inset-x-0 bottom-0 opacity-[0.10]" />
         <div className="mx-auto max-w-7xl px-5 py-12">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div><p className="font-display text-3xl font-bold tracking-normal">A Carioca</p><p className="mt-2 text-sm">© 2026 — O Rio mais perto de você.</p></div>
-            <Button asChild variant="ghost" className="rounded-full text-ink-foreground hover:bg-ink-foreground/15 hover:text-ink-foreground"><Link to="/">Voltar ao Rio<ArrowUpRight /></Link></Button>
+            <Button asChild variant="ghost" className="rounded-full text-azul hover:bg-azul/10 hover:text-azul"><Link to="/">Voltar ao Rio<ArrowUpRight /></Link></Button>
           </div>
-          <DadosEmpresa className="mt-10 border-t border-ink-foreground/30 pt-8" />
+          <DadosEmpresa className="mt-10 border-t border-azul/15 pt-8" />
         </div>
       </footer>
     </main>

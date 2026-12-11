@@ -33,9 +33,12 @@
   --color-ring: var(--ring);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
-  --color-sun: var(--sun);
-  --color-coral: var(--coral);
+  --color-sol: var(--sol);
+  --color-azul: var(--azul);
   --color-sea: var(--sea);
+  --color-noite: var(--noite);
+  --color-azul-claro: var(--azul-claro);
+  --color-ceu: var(--ceu);
   --color-orange: var(--orange);
   --color-violet: var(--violet);
   --color-paper: var(--paper);
@@ -43,33 +46,37 @@
 
 :root {
   --radius: 1.25rem;
-  --paper: oklch(0.97 0.015 85);
+  /* Paleta inspirada no azul do app A Carioca: azuis intensos e fluidos, branco e o amarelo sol nos detalhes */
+  --paper: #FFFFFF;
   --background: var(--paper);
-  --foreground: oklch(0.2 0.05 260);
-  --ink: oklch(0.19 0.06 262);
-  --ink-foreground: oklch(0.97 0.015 85);
-  --card: oklch(0.995 0.008 85);
+  --foreground: #17324D;            /* ac_texto */
+  --ink: #0123CE;                   /* ac_primaria: texto sobre amarelo e botões */
+  --ink-foreground: #FFFFFF;
+  --noite: oklch(0.19 0.06 262);    /* azul-noite original: foto de abertura e cartões de benefícios */
+  --card: #FFFFFF;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --sun: oklch(0.85 0.17 88);
-  --coral: oklch(0.64 0.21 25);
-  --orange: oklch(0.72 0.18 52);
-  --sea: oklch(0.72 0.13 210);
-  --violet: oklch(0.55 0.18 290);
-  --primary: var(--sun);
+  --sol: oklch(0.85 0.17 88);       /* amarelo sol */
+  --azul: #0123CE;                  /* ac_primaria do app */
+  --azul-claro: #3D8BFF;
+  --ceu: #DCEBFF;
+  --orange: #F44500;                /* laranja do app */
+  --sea: #0069FF;                   /* fim do gradiente da toolbar do app */
+  --violet: #002597;                /* azul escuro do app */
+  --primary: var(--sol);
   --primary-foreground: var(--ink);
-  --secondary: oklch(0.92 0.02 85);
+  --secondary: #EEF3FF;             /* ac_primaria_suave */
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.92 0.02 85);
-  --muted-foreground: oklch(0.45 0.03 260);
-  --accent: var(--coral);
-  --accent-foreground: var(--paper);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: var(--paper);
-  --border: oklch(0.2 0.05 260 / 14%);
-  --input: oklch(0.2 0.05 260 / 20%);
-  --ring: var(--sun);
+  --muted: #EEF3FF;
+  --muted-foreground: #697381;      /* ac_texto_secundario */
+  --accent: var(--azul);
+  --accent-foreground: #FFFFFF;
+  --destructive: #C62828;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E7EB;                /* ac_borda */
+  --input: #D5DAE3;
+  --ring: var(--sol);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -82,7 +89,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: var(--sun); color: var(--ink); }
+  ::selection { background: var(--sol); color: var(--ink); }
 }
 
 @utility font-display { font-family: var(--font-display); letter-spacing: -0.045em; }
@@ -130,6 +137,25 @@
   .line-mask > span { animation: none; transform: none; }
 }
 
-input[type="range"].slider { appearance: none; width: 100%; height: 4px; border-radius: 99px; background: color-mix(in oklab, var(--ink-foreground) 20%, transparent); }
-input[type="range"].slider::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 99px; background: var(--sun); cursor: grab; box-shadow: 0 0 0 6px color-mix(in oklab, var(--sun) 25%, transparent); }
-input[type="range"].slider::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 99px; background: var(--sun); }
+input[type="range"].slider { appearance: none; width: 100%; height: 4px; border-radius: 99px; background: color-mix(in oklab, var(--ink-foreground) 22%, transparent); }
+input[type="range"].slider::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 99px; background: var(--sol); cursor: grab; box-shadow: 0 0 0 6px color-mix(in oklab, var(--sol) 25%, transparent); }
+input[type="range"].slider::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 99px; background: var(--sol); }
+
+/* Fundos claros; os desenhos do Rio ficam em src/components/rio-desenhos.tsx */
+.deco-planos {
+  background:
+    radial-gradient(60% 45% at 0% 100%, color-mix(in oklab, var(--azul) 6%, transparent), transparent 70%),
+    radial-gradient(40% 35% at 100% 0%, color-mix(in oklab, var(--sol) 14%, transparent), transparent 70%),
+    var(--paper);
+}
+.bg-rodape { background: linear-gradient(180deg, #FFFFFF 0%, #EEF5FF 45%, #D6E8FF 100%); }
+/* Ondas do calçadão de Copacabana (faixa larga: fileiras alternadas, como a calçada da orla) */
+.calcadao-largo {
+  height: 72px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='36' viewBox='0 0 96 36'%3E%3Cpath d='M0 9C12 0 36 0 48 9S84 18 96 9V18C84 27 60 27 48 18S12 9 0 18Z' fill='%230123CE'/%3E%3C/svg%3E") repeat left top / 96px 36px;
+}
+/* Ondas do calçadão de Copacabana */
+.calcadao {
+  height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'%3E%3Cpath d='M0 14C8 4 24 4 32 14S56 24 64 14V28H0Z' fill='%230123CE'/%3E%3C/svg%3E") repeat-x left center / 64px 28px;
+}

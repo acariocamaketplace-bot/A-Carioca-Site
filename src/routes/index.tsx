@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import heroImg from "@/assets/rio-hero.webp";
 import { Button } from "@/components/ui/button";
+import { Carrossel, slide } from "@/components/carrossel";
 import { DadosEmpresa } from "@/components/dados-empresa";
 import { ArcosDaLapa, Calcadao, Catedral, Coqueiro, Corcovado, PaoDeAcucar, Sol } from "@/components/rio-desenhos";
 import { empresa, linkExterno, linkWhatsApp } from "@/lib/empresa";
@@ -82,23 +83,98 @@ function Nav() {
     else if (delta < -6) setOculta(false);
     ultimoY.current = y;
   }, [y]);
+
+  // Menu de tela cheia do celular.
+  const [aberto, setAberto] = useState(false);
+  const botaoMenu = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!aberto) return;
+    const html = document.documentElement;
+    html.style.overflow = "hidden";
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
+    window.addEventListener("keydown", esc);
+    return () => { html.style.overflow = ""; window.removeEventListener("keydown", esc); botaoMenu.current?.focus(); };
+  }, [aberto]);
+  const irPara = (e: React.MouseEvent<HTMLAnchorElement>, h: string) => {
+    e.preventDefault();
+    document.documentElement.style.overflow = "";
+    setAberto(false);
+    document.querySelector(h)?.scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", h);
+  };
+
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "py-2 md:py-3" : "py-4 md:py-6"} ${oculta ? "max-md:-translate-y-full" : ""}`}>
-      <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2 transition-all duration-500 md:px-5 md:py-3 ${solid ? "mx-3 bg-noite/85 shadow-lg backdrop-blur-xl md:mx-auto" : ""}`}>
-        <a href="#top" className="flex items-baseline gap-2 text-ink-foreground">
-          <span className="font-display text-xl font-bold md:text-2xl">A Carioca</span>
-          <span className="font-serif-i hidden text-sol sm:inline">rio, perto.</span>
-        </a>
-        <nav className="hidden items-center gap-8 text-sm font-medium text-ink-foreground/80 md:flex">
-          {[["Sobre", "#sobre"], ["Benefícios", "#beneficios"], ["Planos", "#planos"], ["Dúvidas", "#faq"]].map(([l, h]) => (
-            <a key={h} href={h} className="transition-colors hover:text-sol">{l}</a>
+    <>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "py-2 md:py-3" : "py-4 md:py-6"} ${oculta ? "max-md:-translate-y-full" : ""}`}>
+        <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-full py-2 pl-4 pr-2 transition-all duration-500 md:px-5 md:py-3 ${solid ? "mx-3 bg-noite/85 shadow-lg backdrop-blur-xl md:mx-auto" : ""}`}>
+          <a href="#top" className="flex items-baseline gap-2 text-ink-foreground">
+            <span className="font-display text-xl font-bold md:text-2xl">A Carioca</span>
+            <span className="font-serif-i hidden text-sol sm:inline">rio, perto.</span>
+          </a>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-ink-foreground/80 md:flex">
+            {secoes.map(([l, h]) => (
+              <a key={h} href={h} className="transition-colors hover:text-sol">{l}</a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <a href="#download" className="rounded-full bg-sol px-4 py-2 text-sm font-bold text-ink transition-transform hover:scale-105 md:px-5 md:py-2.5">Baixar app ↗</a>
+            <button
+              ref={botaoMenu}
+              type="button"
+              onClick={() => setAberto(true)}
+              aria-label="Abrir menu"
+              aria-expanded={aberto}
+              aria-controls="menu-celular"
+              className="grid h-10 w-10 place-items-center rounded-full bg-ink-foreground/15 text-ink-foreground backdrop-blur md:hidden"
+            >
+              <span aria-hidden className="flex w-[18px] flex-col gap-[5px]">
+                <span className="h-[2px] rounded-full bg-current" />
+                <span className="h-[2px] w-3/4 rounded-full bg-current" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        id="menu-celular"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!aberto}
+        className={`grain fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-noite text-ink-foreground transition-[opacity,visibility] duration-300 md:hidden ${aberto ? "visible opacity-100" : "invisible opacity-0"}`}
+      >
+        <Calcadao className="absolute inset-x-0 top-0 opacity-[0.07] invert" />
+        <PaoDeAcucar className="pointer-events-none absolute -right-10 bottom-0 w-[340px] text-ink-foreground opacity-[0.08]" />
+        <div className="relative flex items-center justify-between px-7 pb-2 pt-6">
+          <a href="#top" onClick={(e) => irPara(e, "#top")} className="font-display text-xl font-bold">A Carioca</a>
+          <button type="button" onClick={() => setAberto(false)} aria-label="Fechar menu" className="grid h-10 w-10 place-items-center rounded-full bg-ink-foreground/10 text-2xl leading-none">×</button>
+        </div>
+        <nav aria-label="Seções" className="relative mt-10 flex flex-col px-7">
+          {secoes.map(([l, h], i) => (
+            <a
+              key={h}
+              href={h}
+              onClick={(e) => irPara(e, h)}
+              className={`flex items-baseline gap-4 border-b border-ink-foreground/10 py-5 transition-all duration-500 ${aberto ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+              style={{ transitionDelay: aberto ? `${80 + i * 60}ms` : "0ms" }}
+            >
+              <span className="text-xs font-semibold text-sol">0{i + 1}</span>
+              <span className="font-display text-4xl font-bold">{l}</span>
+              <span className="ml-auto text-xl text-ink-foreground/40">→</span>
+            </a>
           ))}
         </nav>
-        <a href="#download" className="rounded-full bg-sol px-4 py-2 text-sm font-bold text-ink transition-transform hover:scale-105 md:px-5 md:py-2.5">Baixar app ↗</a>
+        <div className="relative mt-auto flex flex-col gap-3 px-7 pb-10 pt-12">
+          <a href="#download" onClick={(e) => irPara(e, "#download")} className="rounded-full bg-sol px-6 py-4 text-center font-bold text-ink">Baixar o aplicativo ↗</a>
+          <a href={linkWhatsApp("Olá! Vim pelo site da A Carioca.")} {...linkExterno} className="rounded-full border border-ink-foreground/25 px-6 py-4 text-center font-semibold">Falar no WhatsApp ↗</a>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
+
+const secoes = [["Sobre", "#sobre"], ["Benefícios", "#beneficios"], ["Planos", "#planos"], ["Dúvidas", "#faq"]] as const;
 
 function Hero() {
   return (
@@ -150,25 +226,27 @@ const features = [
 
 function Features() {
   return (
-    <section className="mx-auto max-w-7xl space-y-6 px-5">
-      {features.map((f, i) => (
-        <article key={i} className={`reveal grid overflow-hidden rounded-[2rem] md:sticky md:top-[var(--topo)] md:min-h-[78vh] md:rounded-[2.5rem] ${f.color} text-ink-foreground md:grid-cols-2`} style={{ ["--topo" as string]: `${96 + i * 24}px` }}>
-          <div className="flex flex-col justify-between p-8 md:p-14">
-            <div className="flex items-center justify-between">
-              <span className="eyebrow">{f.tag}</span>
-              <span className="font-display text-xl">0{i + 1}/04</span>
+    <section className="mx-auto max-w-7xl px-5">
+      <Carrossel rotulo="O que o aplicativo oferece" className="md:block md:space-y-6">
+        {features.map((f, i) => (
+          <article key={i} className={`reveal ${slide} flex flex-col overflow-hidden rounded-[2rem] md:sticky md:top-[var(--topo)] md:grid md:min-h-[78vh] md:grid-cols-2 md:rounded-[2.5rem] ${f.color} text-ink-foreground`} style={{ ["--topo" as string]: `${96 + i * 24}px` }}>
+            <div className="flex flex-1 flex-col justify-between gap-8 p-6 md:p-14">
+              <div className="flex items-center justify-between">
+                <span className="eyebrow">{f.tag}</span>
+                <span className="font-display text-lg md:text-xl">0{i + 1}/04</span>
+              </div>
+              <div>
+                <h3 className="font-display text-[2rem] font-bold leading-[0.95] md:text-6xl">{f.title}</h3>
+                <p className="mt-4 max-w-md text-base opacity-90 md:mt-6 md:text-lg">{f.text}</p>
+                <p className="mt-6 inline-flex rounded-full border border-ink-foreground/40 px-4 py-2 text-sm font-semibold md:mt-8">{f.note} →</p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-display text-4xl font-bold leading-[0.95] md:text-6xl">{f.title}</h3>
-              <p className="mt-6 max-w-md text-lg opacity-90">{f.text}</p>
-              <p className="mt-8 inline-flex rounded-full border border-ink-foreground/40 px-4 py-2 text-sm font-semibold">{f.note} →</p>
+            <div className="relative flex items-end justify-center">
+              <img src={f.img} alt={f.alt} loading="lazy" className="float max-h-[70vh] w-auto object-contain drop-shadow-2xl" style={{ ["--r" as string]: i % 2 ? "2deg" : "-2deg" }} />
             </div>
-          </div>
-          <div className="relative flex items-end justify-center">
-            <img src={f.img} alt={f.alt} loading="lazy" className="float max-h-[70vh] w-auto object-contain drop-shadow-2xl" style={{ ["--r" as string]: i % 2 ? "2deg" : "-2deg" }} />
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </Carrossel>
     </section>
   );
 }
@@ -201,9 +279,9 @@ function Benefits() {
         <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-8xl">Por que anunciar na <em className="font-serif-i text-azul">A Carioca?</em></h2>
         <p className="reveal max-w-sm text-lg text-muted-foreground md:justify-self-end">Tudo o que seu negócio precisa para ganhar presença e visibilidade — com identidade local.</p>
       </div>
-      <div className="grid gap-5 md:grid-cols-3">
+      <Carrossel rotulo="Benefícios para o lojista" className="md:grid md:grid-cols-3 md:gap-5">
         {items.map((it, i) => (
-          <div key={i} className="reveal group relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-noite text-ink-foreground" style={{ transitionDelay: `${i * 0.1}s` }}>
+          <div key={i} className={`reveal ${slide} group relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-noite text-ink-foreground`} style={{ transitionDelay: `${i * 0.1}s` }}>
             <img src={it.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-[1.4s] group-hover:scale-110" />
             <div className="absolute inset-0 bg-gradient-to-t from-noite via-noite/30 to-transparent" />
             <div className="relative flex h-full flex-col justify-between p-7">
@@ -215,7 +293,7 @@ function Benefits() {
             </div>
           </div>
         ))}
-      </div>
+      </Carrossel>
     </section>
   );
 }
@@ -235,14 +313,14 @@ function Plans() {
       <div className="relative mx-auto max-w-7xl px-5">
         <p className="eyebrow reveal mb-8 text-sol">(02) — Planos para lojistas</p>
         <h2 className="reveal font-display text-5xl font-bold leading-[0.9] md:text-8xl">Escolha o espaço que seu negócio <em className="font-serif-i text-sol">merece.</em></h2>
-        <div className="mt-20 grid gap-5 md:grid-cols-3">
+        <Carrossel rotulo="Planos para lojistas" inicial={1} tom="escuro" className="mt-12 pt-6 md:mt-20 md:grid md:grid-cols-3 md:gap-5 md:pt-0">
           {plans.map((p, i) => (
-            <div key={p.n} className={`reveal relative flex flex-col rounded-[2rem] p-8 transition-transform duration-500 hover:-translate-y-2 ${p.hot ? "bg-sol text-ink shadow-xl shadow-sol/20" : "border border-ink-foreground/15 bg-ink-foreground/[0.04]"}`} style={{ transitionDelay: `${i * 0.1}s` }}>
-              {p.hot && <span className="spin-slow absolute -right-4 -top-4 grid h-20 w-20 place-items-center rounded-full bg-azul text-center text-[10px] font-bold uppercase leading-tight text-ink-foreground">Mais<br />escolhido</span>}
-              <div className="flex justify-between text-sm opacity-70"><span>{p.n}</span><span>{p.tag}</span></div>
-              <h3 className="mt-10 font-display text-5xl font-extrabold uppercase">{p.name}</h3>
+            <div key={p.n} className={`reveal ${slide} relative flex flex-col rounded-[2rem] p-7 transition-transform duration-500 md:p-8 md:hover:-translate-y-2 ${p.hot ? "bg-sol text-ink shadow-xl shadow-sol/20" : "border border-ink-foreground/15 bg-ink-foreground/[0.04]"}`} style={{ transitionDelay: `${i * 0.1}s` }}>
+              {p.hot && <span className="spin-slow absolute -top-5 right-3 grid h-16 w-16 place-items-center rounded-full bg-azul text-center text-[9px] font-bold uppercase leading-tight text-ink-foreground md:-right-4 md:-top-4 md:h-20 md:w-20 md:text-[10px]">Mais<br />escolhido</span>}
+              <div className="flex justify-between text-sm opacity-70"><span>{p.n}</span><span className={p.hot ? "mr-14 md:mr-0" : ""}>{p.tag}</span></div>
+              <h3 className="mt-8 font-display text-4xl font-extrabold uppercase md:mt-10 md:text-5xl">{p.name}</h3>
               <p className="mt-3 opacity-75">{p.desc}</p>
-              <p className="mt-10 font-display text-5xl font-bold">
+              <p className="mt-8 font-display text-4xl font-bold md:mt-10 md:text-5xl">
                 {p.price === 0 ? "Gratuito" : brl(p.price)}
                 {p.price > 0 && <span className="text-base font-medium opacity-60">/mês</span>}
               </p>
@@ -252,7 +330,7 @@ function Plans() {
               <a href={linkWhatsApp(`Olá! Tenho interesse no plano ${p.name} da A Carioca.`)} {...linkExterno} className={`mt-10 rounded-full px-6 py-4 text-center font-bold transition-transform hover:scale-[1.02] ${p.hot ? "bg-ink text-ink-foreground" : "bg-ink-foreground text-ink"}`}>{p.cta} →</a>
             </div>
           ))}
-        </div>
+        </Carrossel>
       </div>
     </section>
   );

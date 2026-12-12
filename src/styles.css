@@ -105,6 +105,12 @@
 
 .reveal { opacity: 0; transform: translateY(48px); transition: opacity 1.1s var(--ease-out-expo), transform 1.1s var(--ease-out-expo); }
 .reveal.in { opacity: 1; transform: none; }
+/* Carrossel do celular: sem barra de rolagem e cartões já visíveis ao deslizar. */
+.trilho { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.trilho::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) {
+  .trilho > .reveal { opacity: 1; transform: none; }
+}
 .line-mask { display: block; overflow: hidden; }
 .line-mask > span { display: inline-block; transform: translateY(110%); animation: rise 1.2s var(--ease-out-expo) forwards; }
 @keyframes rise { to { transform: none; } }

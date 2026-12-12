@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import heroImg from "@/assets/rio-hero.webp";
 import { Button } from "@/components/ui/button";
 import { DadosEmpresa } from "@/components/dados-empresa";
@@ -72,11 +72,21 @@ function Index() {
 function Nav() {
   const y = useScrollY();
   const solid = y > 60;
+  // No celular a barra some ao rolar para baixo e volta ao rolar para cima.
+  const [oculta, setOculta] = useState(false);
+  const ultimoY = useRef(0);
+  useEffect(() => {
+    const delta = y - ultimoY.current;
+    if (y < 80) setOculta(false);
+    else if (delta > 6) setOculta(true);
+    else if (delta < -6) setOculta(false);
+    ultimoY.current = y;
+  }, [y]);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "py-3" : "py-6"}`}>
-      <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-5 py-3 transition-all duration-500 ${solid ? "mx-4 bg-ink/80 backdrop-blur-xl md:mx-auto" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? "py-2 md:py-3" : "py-4 md:py-6"} ${oculta ? "max-md:-translate-y-full" : ""}`}>
+      <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2 transition-all duration-500 md:px-5 md:py-3 ${solid ? "mx-3 bg-noite/85 shadow-lg backdrop-blur-xl md:mx-auto" : ""}`}>
         <a href="#top" className="flex items-baseline gap-2 text-ink-foreground">
-          <span className="font-display text-2xl font-bold">A Carioca</span>
+          <span className="font-display text-xl font-bold md:text-2xl">A Carioca</span>
           <span className="font-serif-i hidden text-sol sm:inline">rio, perto.</span>
         </a>
         <nav className="hidden items-center gap-8 text-sm font-medium text-ink-foreground/80 md:flex">
@@ -84,7 +94,7 @@ function Nav() {
             <a key={h} href={h} className="transition-colors hover:text-sol">{l}</a>
           ))}
         </nav>
-        <a href="#download" className="rounded-full bg-sol px-5 py-2.5 text-sm font-bold text-ink transition-transform hover:scale-105">Baixar app ↗</a>
+        <a href="#download" className="rounded-full bg-sol px-4 py-2 text-sm font-bold text-ink transition-transform hover:scale-105 md:px-5 md:py-2.5">Baixar app ↗</a>
       </div>
     </header>
   );
@@ -142,7 +152,7 @@ function Features() {
   return (
     <section className="mx-auto max-w-7xl space-y-6 px-5">
       {features.map((f, i) => (
-        <article key={i} className={`reveal sticky top-24 grid min-h-[78vh] overflow-hidden rounded-[2.5rem] ${f.color} text-ink-foreground md:grid-cols-2`} style={{ top: `${96 + i * 24}px` }}>
+        <article key={i} className={`reveal grid overflow-hidden rounded-[2rem] md:sticky md:top-[var(--topo)] md:min-h-[78vh] md:rounded-[2.5rem] ${f.color} text-ink-foreground md:grid-cols-2`} style={{ ["--topo" as string]: `${96 + i * 24}px` }}>
           <div className="flex flex-col justify-between p-8 md:p-14">
             <div className="flex items-center justify-between">
               <span className="eyebrow">{f.tag}</span>
